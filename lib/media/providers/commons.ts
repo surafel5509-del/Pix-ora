@@ -163,7 +163,7 @@ export async function commonsSearch(params: SearchParams): Promise<{ items: Medi
     iiurlwidth: "900",
   };
   if (type === "video") {
-    query.viprop = "url|derivatives|mime|size|duration";
+    query.viprop = "url|derivatives|mime|size";
     query.viurlwidth = "900";
   }
 
@@ -187,7 +187,7 @@ export async function commonsDetail(id: string, type: MediaType): Promise<MediaI
     iiurlwidth: "1400",
   };
   if (type === "video") {
-    query.viprop = "url|derivatives|mime|size|duration";
+    query.viprop = "url|derivatives|mime|size";
     query.viurlwidth = "1400";
   }
   const { pages } = await wikiQuery(query);

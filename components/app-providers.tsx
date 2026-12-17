@@ -54,6 +54,10 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
         .eq("id", data.user.id)
         .single();
       setProfile((p as Profile) ?? null);
+      // Server-side admin grant for ADMIN_EMAILS (no-op for everyone else)
+      if (!(p as Profile | null)?.role || (p as Profile).role !== "admin") {
+        fetch("/api/auth/sync-role", { method: "POST" }).catch(() => {});
+      }
     } else {
       setProfile(null);
     }

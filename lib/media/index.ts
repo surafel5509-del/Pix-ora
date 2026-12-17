@@ -153,6 +153,8 @@ export async function searchMedia(params: SearchParams): Promise<MediaSearchResu
 
     const degraded = outcomes
       .filter((o) => o.error && o.error !== "not_configured")
+      // Known daily quota on keyless Openverse is not user-actionable — skip the noise.
+      .filter((o) => !/rate limit/i.test(o.error!))
       .map((o) => ({ provider: o.provider, reason: o.error! }));
     const notConfigured = outcomes.filter((o) => o.error === "not_configured").map((o) => o.provider);
     const active = outcomes.filter((o) => !o.error);
