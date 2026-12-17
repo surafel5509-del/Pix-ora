@@ -9,10 +9,17 @@ export const openverseStatus: ProviderStatus = {
   configured: true,
   keyless: true,
   docs: "https://docs.openverse.org/",
-  note: "Keyless creative-commons image search. Anonymous rate limits apply.",
+  note: "Keyless creative-commons image search. Anonymous rate limits apply — set OPENVERSE_API_KEY to raise them.",
 };
 
 const API = "https://api.openverse.org/v1/images";
+
+function openverseHeaders(): Record<string, string> {
+  const headers: Record<string, string> = { "User-Agent": "Pixora/1.0 (visual discovery platform)" };
+  const key = process.env.OPENVERSE_API_KEY;
+  if (key) headers.Authorization = `Bearer ${key}`;
+  return headers;
+}
 
 interface OpenverseResult {
   id: string;
@@ -71,7 +78,7 @@ export async function openverseSearch(params: SearchParams): Promise<{ items: Me
 
   const doFetch = () =>
     fetch(`${API}/?${search}`, {
-      headers: { "User-Agent": "Pixora/1.0 (visual discovery platform)" },
+      headers: openverseHeaders(),
       cache: "no-store",
     });
 
@@ -94,7 +101,7 @@ export async function openverseSearch(params: SearchParams): Promise<{ items: Me
 
 export async function openverseDetail(uuid: string): Promise<MediaItem | null> {
   const res = await fetch(`${API}/${uuid}/`, {
-    headers: { "User-Agent": "Pixora/1.0 (visual discovery platform)" },
+    headers: openverseHeaders(),
     cache: "no-store",
   });
   if (!res.ok) return null;

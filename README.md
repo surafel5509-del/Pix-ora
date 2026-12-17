@@ -43,7 +43,7 @@ download images and videos from **authorized third-party media APIs**.
 | --- | --- | --- | --- |
 | [Pexels](https://www.pexels.com/api/) | images, videos | `PEXELS_API_KEY` | ⚙️ key required |
 | [Pixabay](https://pixabay.com/api/docs/) | images, videos | `PIXABAY_API_KEY` | ⚙️ key required |
-| [Openverse](https://docs.openverse.org/) | images | **keyless** | ✅ active |
+| [Openverse](https://docs.openverse.org/) | images | **keyless** (`OPENVERSE_API_KEY` optional, raises limits) | ✅ active |
 | [Wikimedia Commons](https://www.mediawiki.org/wiki/API:Main_page) | images, videos | **keyless** | ✅ active |
 
 Search always queries every configured provider in parallel, normalizes results into one
@@ -63,6 +63,7 @@ SUPABASE_SERVICE_ROLE_KEY=...
 # optional — media providers (search works keyless without them)
 PEXELS_API_KEY=
 PIXABAY_API_KEY=
+OPENVERSE_API_KEY=              # optional; raises keyless anonymous rate limits
 
 # optional — platform
 ADMIN_EMAILS=you@example.com      # comma-separated admin grants
